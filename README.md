@@ -51,12 +51,23 @@ opposite:
 | **Effects & keyframes** | Brightness/contrast/saturation/blur with keyframed animation; speed ramps and time remap. |
 | **Export** | Presets for TikTok/Reels/Shorts, YouTube, Square — hardware-encoded (VideoToolbox/NVENC/QSV/AMF) with a mixed, ducked audio track. Frame-accurate: output matches the preview. Plus OTIO hand-off to Resolve/Premiere/FCP. |
 
-## Quick start
+## Download
+
+**Mac (Apple Silicon):** get the `.dmg` from
+[Releases](https://github.com/rakesh0x/OpenCardboard/releases/latest) and drag Cutboard into
+Applications. ffmpeg and whisper.cpp are included.
+
+The app isn't notarized by Apple yet, so macOS blocks it the first time. Try to open it once,
+then go to **System Settings → Privacy & Security** and click **Open Anyway**.
+
+On Windows, Linux or an Intel Mac, run it from source.
+
+## Run from source
 
 ```bash
 git clone https://github.com/rakesh0x/OpenCardboard && cd OpenCardboard
 pnpm install
-pnpm fetch:ffmpeg        # bundled LGPL ffmpeg/ffprobe (optional — falls back to PATH)
+brew install ffmpeg whisper-cpp   # macOS; elsewhere, put both on your PATH
 pnpm dev                 # apps/desktop → Electron dev server
 ```
 
@@ -128,6 +139,7 @@ docs/               decisions, prompts, screenshots
 ## Packaging
 
 ```bash
+scripts/build-mac-tools.sh          # macOS: build the bundled ffmpeg + whisper-cli (needs cmake)
 pnpm --dir apps/desktop dist        # signed builds need certs; unsigned otherwise
 pnpm --dir apps/desktop dist:dir    # fast unpacked build (mac verified)
 ```

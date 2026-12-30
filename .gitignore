@@ -15,3 +15,4 @@ apps/desktop/bin/
 
 # packaged build output
 apps/desktop/release/
+.mac-tools/

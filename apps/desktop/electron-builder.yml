@@ -8,7 +8,7 @@ files:
   - out/**
   - package.json
 extraResources:
-  # bundled LGPL ffmpeg/ffprobe + whisper-cli (scripts/fetch-ffmpeg, scripts/fetch-whisper)
+  # bundled LGPL ffmpeg/ffprobe + whisper-cli (macOS: scripts/build-mac-tools.sh)
   - from: bin
     to: bin
     filter:
@@ -18,14 +18,14 @@ compression: normal
 
 mac:
   category: public.app-category.video
+  artifactName: OpenCardboard-${version}-mac-${arch}.${ext}
+  # Apple Silicon only: scripts/build-mac-tools.sh builds arm64 ffmpeg and whisper-cli.
   target:
     - target: dmg
-      arch: [arm64, x64]
-    - target: zip
-      arch: [arm64, x64]
-  # signing/notarization: set CSC_LINK + CSC_KEY_PASSWORD (and Apple ID vars) when certs
-  # exist; without them this builds unsigned dev installers (docs/DECISIONS.md #6).
-  identity: null
+      arch: arm64
+  # "-" is an ad-hoc signature: macOS warns on first open, but without any signature it
+  # reports the download as damaged. Replace with a Developer ID to notarize.
+  identity: "-"
   hardenedRuntime: false
 
 win:

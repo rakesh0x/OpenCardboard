@@ -2,7 +2,7 @@
 /**
  * Download static ffmpeg/ffprobe builds per OS/arch into apps/desktop/bin/<plat>-<arch>/.
  * Sources (LGPL builds, no GPL components — docs/DECISIONS.md #5):
- *   macOS:  evermeet.cx (LGPL build)
+ *   macOS:  built from source by scripts/build-mac-tools.sh (prebuilt ones are GPL)
  *   win:    gyan.dev release-lgpl
  *   linux:  johnvansickle.com release-lgpl (or a distro build placed manually)
  * Checksums: pinned per release — update the URLs + shas when bumping versions.
@@ -21,16 +21,6 @@ const outDir = join(root, 'apps/desktop/bin', `${plat}-${arch}`);
 
 // NOTE: verify these URLs + checksums before relying on them for packaged builds.
 const SOURCES = {
-  'darwin-arm64': {
-    ffmpeg: 'https://evermeet.cx/ffmpeg/get/ffmpeg/zip',
-    ffprobe: 'https://evermeet.cx/ffmpeg/get/ffprobe/zip',
-    extract: 'unzip -o {out} -d {dir}',
-  },
-  'darwin-x64': {
-    ffmpeg: 'https://evermeet.cx/ffmpeg/get/ffmpeg/zip',
-    ffprobe: 'https://evermeet.cx/ffmpeg/get/ffprobe/zip',
-    extract: 'unzip -o {out} -d {dir}',
-  },
   'win32-x64': {
     ffmpeg: 'https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-lgpl.zip',
     ffprobe: null, // included in the gyan zip
@@ -52,6 +42,10 @@ async function download(url, dest) {
 }
 
 async function main() {
+  if (plat === 'darwin') {
+    execSync(`"${join(root, 'scripts/build-mac-tools.sh')}" ffmpeg`, { stdio: 'inherit' });
+    return;
+  }
   const key = `${plat}-${arch}`;
   const source = SOURCES[key];
   if (!source) {
