@@ -37,7 +37,6 @@ function FootageTab() {
   const importMedia = useEditor((s) => s.importMedia);
   const jobs = useEditor((s) => s.jobs);
   const addAssetToTimeline = useEditor((s) => s.addAssetToTimeline);
-  const openProject = useEditor((s) => s.openProject);
   const [query, setQuery] = useState('');
 
   const filtered = assets.filter((a) => a.originalName.toLowerCase().includes(query.toLowerCase()));
