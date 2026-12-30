@@ -11,6 +11,14 @@ beat sync, motion graphics — while your files never leave your machine.**
 
 </div>
 
+**[Download for Mac](https://github.com/rakesh0x/OpenCardboard/releases/latest)** · [Run from source](#run-from-source) · [Good first issues](https://github.com/rakesh0x/OpenCardboard/labels/good%20first%20issue)
+
+<p align="center">
+  <img src="docs/screenshots/demo.gif" alt="Cutboard removes the pauses from a clip, then adds captions that highlight each word" width="900" />
+</p>
+
+<p align="center"><sub>Recorded in the real app. A script ran these edits with the same tools the AI chat uses.</sub></p>
+
 ---
 
 <p align="center">
