@@ -1,5 +1,5 @@
 import { getDb } from './db.ts';
-import { applyOp, applyOps, createEmptyDoc, parseDoc, History, OpError } from '@cutboard/editor-core';
+import { applyOps, createEmptyDoc, parseDoc, History, OpError } from '@cutboard/editor-core';
 import type { UndoGroup } from '@cutboard/editor-core';
 import { Actor, Op, TimelineDoc, assetSchema, beatMapSchema, sceneSchema, transcriptSchema, newId } from '@cutboard/schema';
 import type { ProjectBundle } from '@cutboard/schema';
