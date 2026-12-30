@@ -1,4 +1,4 @@
-import type { MotionNode } from '@cutboard/renderer';
+import { MOTION_SANDBOX_URL } from '@cutboard/renderer';
 
 /**
  * Sandbox host for generated motion-graphic code (main prompt §7): the code runs inside
@@ -18,27 +18,13 @@ export class MotionHost {
       const iframe = document.createElement('iframe');
       iframe.setAttribute('sandbox', 'allow-scripts');
       iframe.style.display = 'none';
-      const runtime = window.__cutboardMotionRuntime as string | undefined;
-      if (!runtime) {
-        reject(new Error('motion runtime not provisioned'));
-        return;
-      }
-      iframe.srcdoc = `<!doctype html><html><body><script>${runtime}<\/script><script>
-        window.addEventListener('message', (ev) => {
-          const { seq, code, props, frame, videoConfig } = ev.data;
-          try {
-            const tree = evaluateFrame(code, props, frame, videoConfig);
-            parent.postMessage({ seq, ok: true, tree }, '*');
-          } catch (err) {
-            parent.postMessage({ seq, ok: false, error: String(err && err.message || err) }, '*');
-          }
-        });
-      <\/script></body></html>`;
+      iframe.src = MOTION_SANDBOX_URL;
       iframe.onload = () => resolve();
       iframe.onerror = () => reject(new Error('sandbox failed to load'));
       document.body.appendChild(iframe);
       this.iframe = iframe;
       window.addEventListener('message', (ev: MessageEvent) => {
+        if (ev.source !== iframe.contentWindow) return;
         const data = ev.data as { seq: number; ok: boolean; tree?: unknown; error?: string };
         if (!data || typeof data.seq !== 'number' || !this.pending.has(data.seq)) return;
         const waiter = this.pending.get(data.seq)!;
@@ -80,11 +66,5 @@ export class MotionHost {
     this.iframe?.remove();
     this.iframe = null;
     this.ready = null;
-  }
-}
-
-declare global {
-  interface Window {
-    __cutboardMotionRuntime?: string;
   }
 }

@@ -68,11 +68,15 @@ export async function startMcpServer(): Promise<{ port: number } | { error: stri
   const server = createServer((req, res) => {
     void handle(req, res);
   });
-  server.on('error', (err) => {
-    process.stderr.write(`[mcp] server error: ${err.message}\n`);
-    listening = false;
+  const listenError = await new Promise<Error | null>((resolve) => {
+    server.on('error', (err) => {
+      process.stderr.write(`[mcp] server error: ${err.message}\n`);
+      listening = false;
+      resolve(err);
+    });
+    server.listen(mcp.port, '127.0.0.1', () => resolve(null));
   });
-  await new Promise<void>((resolve) => server.listen(mcp.port, '127.0.0.1', resolve));
+  if (listenError) return { error: `Could not start the MCP server on port ${mcp.port}: ${listenError.message}` };
   listening = true;
   httpServer = server;
   process.stderr.write(`[mcp] listening on 127.0.0.1:${mcp.port}\n`);

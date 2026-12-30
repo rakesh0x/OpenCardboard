@@ -151,6 +151,15 @@ const Sequence = ({ from = 0, durationInFrames = Infinity, children }) => {
 };
 `;
 
+/** URL of the sandbox page, served by the main process with its own CSP. */
+export const MOTION_SANDBOX_URL = 'cbmotion://sandbox/';
+
+/**
+ * The sandbox needs inline script + `new Function`, but no network, media, or framing.
+ * It cannot be a srcdoc/blob iframe: those inherit the app's CSP, which blocks both.
+ */
+export const MOTION_SANDBOX_CSP = "default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval'";
+
 /** Evaluate one frame of generated code (called INSIDE the sandboxed iframe). */
 export const MOTION_EVAL_SOURCE = String.raw`
 const evaluateFrame = (code, props, frame, videoConfig) => {
@@ -169,3 +178,17 @@ const evaluateFrame = (code, props, frame, videoConfig) => {
   return JSON.parse(JSON.stringify(tree === undefined ? null : tree));
 };
 `;
+
+/** Complete document for the sandboxed iframe: evaluates frames on request. */
+export const MOTION_SANDBOX_HTML = `<!doctype html><html><body><script>${MOTION_RUNTIME_SOURCE}${MOTION_EVAL_SOURCE}
+window.addEventListener('message', (ev) => {
+  if (ev.source !== parent) return;
+  const { seq, code, props, frame, videoConfig } = ev.data;
+  try {
+    const tree = evaluateFrame(code, props, frame, videoConfig);
+    parent.postMessage({ seq, ok: true, tree }, '*');
+  } catch (err) {
+    parent.postMessage({ seq, ok: false, error: String((err && err.message) || err) }, '*');
+  }
+});
+</script></body></html>`;

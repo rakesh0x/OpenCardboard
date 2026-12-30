@@ -35,8 +35,8 @@ export interface CutboardApi {
   exportOtio(): Promise<{ path: string }>;
   setEditorContext(ctx: { selection?: string[]; playheadFrame?: number; highlightedRange?: { startFrame: number; endFrame: number } | null; openProjectId?: string }): void;
   callTool(name: string, args?: unknown): Promise<unknown>;
-  mcpGetStatus(): Promise<unknown>;
-  mcpSetEnabled(enabled: boolean): Promise<unknown>;
+  mcpGetStatus(): Promise<{ enabled: boolean; port: number }>;
+  mcpSetEnabled(enabled: boolean): Promise<{ port: number } | { error: string }>;
   mcpRotateToken(): Promise<{ token: string }>;
   mcpSnippets(): Promise<{ url: string; claudeCode: string; claudeDesktop: string; codex: string; cursor: string }>;
   listModels(): Promise<unknown[]>;

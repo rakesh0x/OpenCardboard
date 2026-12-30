@@ -7,6 +7,7 @@ import { jobs } from './jobs.ts';
 import { registerIpc, wireEvents } from './ipc.ts';
 import { projectService } from './project-service.ts';
 import { setBroadcast } from './events.ts';
+import { MOTION_SANDBOX_CSP, MOTION_SANDBOX_HTML, MOTION_SANDBOX_URL } from '@cutboard/renderer';
 
 /**
  * Cutboard desktop entry. Security posture (addendum §5.4): renderer is untrusted —
@@ -17,6 +18,7 @@ import { setBroadcast } from './events.ts';
 // must be called before app ready
 protocol.registerSchemesAsPrivileged([
   { scheme: 'cbmedia', privileges: { standard: true, secure: true, supportFetchAPI: true, stream: true } },
+  { scheme: 'cbmotion', privileges: { standard: true, secure: true } },
 ]);
 
 let mainWindow: BrowserWindow | null = null;
@@ -340,8 +342,13 @@ void app.whenReady().then(() => {
     "connect-src 'self' ws: http://localhost:*",
     "font-src 'self' data:",
     "worker-src 'self' blob:",
+    'frame-src cbmotion:',
   ].join('; ');
   session.defaultSession.webRequest.onHeadersReceived((details, callback) => {
+    if (details.url.startsWith(MOTION_SANDBOX_URL)) {
+      callback({}); // the sandbox page ships its own no-network policy
+      return;
+    }
     callback({
       responseHeaders: {
         ...details.responseHeaders,
@@ -351,6 +358,11 @@ void app.whenReady().then(() => {
   });
 
   registerMediaProtocol();
+  protocol.handle('cbmotion', () =>
+    new Response(MOTION_SANDBOX_HTML, {
+      headers: { 'content-type': 'text/html; charset=utf-8', 'content-security-policy': MOTION_SANDBOX_CSP },
+    }),
+  );
   getDb();
   registerIpc(broadcast);
   wireEvents(broadcast);

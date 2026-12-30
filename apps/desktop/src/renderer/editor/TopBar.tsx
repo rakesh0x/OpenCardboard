@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useEditor } from '../store.ts';
+import { McpMenu } from './McpMenu.tsx';
 
 export function TopBar() {
   const doc = useEditor((s) => s.doc);
@@ -44,10 +45,7 @@ export function TopBar() {
       />
       <span className="chip bg-surface-700 text-neutral-400">1080p · {doc.project.fps} fps</span>
       <div className="flex-1" />
-      <span className="flex items-center gap-1.5 text-[11px] text-neutral-600">
-        <span className="w-1.5 h-1.5 rounded-full bg-neutral-700" />
-        MCP off
-      </span>
+      <McpMenu />
       <button className="btn-ghost" title="Reveal project folder" onClick={() => void revealProjectDir()}>
         Reveal
       </button>

@@ -209,7 +209,8 @@ export function registerIpc(broadcast: (channel: string, payload: unknown) => vo
       z.boolean().parse(enabled);
       await saveSettings({ mcp: { ...(await getSettings()).mcp, enabled } });
       const result = enabled ? await startMcpServer() : (stopMcpServer(), { port: (await getSettings()).mcp.port });
-      broadcast('event', { type: 'mcp:status', payload: { enabled } });
+      if ('error' in result) await saveSettings({ mcp: { ...(await getSettings()).mcp, enabled: false } });
+      broadcast('event', { type: 'mcp:status', payload: { enabled: enabled && !('error' in result) } });
       return result;
     },
   );

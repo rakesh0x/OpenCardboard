@@ -54,7 +54,7 @@ opposite:
 ## Quick start
 
 ```bash
-git clone <your-fork-url> cutboard && cd cutboard
+git clone https://github.com/rakesh0x/OpenCardboard && cd OpenCardboard
 pnpm install
 pnpm fetch:ffmpeg        # bundled LGPL ffmpeg/ffprobe (optional — falls back to PATH)
 pnpm dev                 # apps/desktop → Electron dev server
@@ -73,16 +73,16 @@ pnpm dev                 # apps/desktop → Electron dev server
 
 ## Drive it from your own agents (MCP)
 
-Cutboard ships a **local MCP server** (loopback only, per-install bearer token). Enable it
-in **Settings → MCP**, then:
+Cutboard ships a **local MCP server** (loopback only, per-install bearer token). Open a
+project, click **MCP off** in the top bar and turn it on. Then copy the setup for your client
+from the same menu, or run:
 
 ```bash
 # Claude Code
 claude mcp add --transport http cutboard http://127.0.0.1:8629/mcp \
-  --header "Authorization: Bearer <token from Settings>"
+  --header "Authorization: Bearer <your token>"
 
-# Codex / Cursor / Claude Desktop — see the copy-paste snippets in Settings → MCP,
-# or use the stdio shim:  npx cutboard-mcp
+# Cursor: use "Copy Cursor config" in the MCP menu
 ```
 
 Privacy: external agents receive text (transcripts, scene descriptions, timeline JSON)
