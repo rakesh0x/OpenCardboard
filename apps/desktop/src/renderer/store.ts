@@ -7,7 +7,7 @@ import {
   TimelineDoc,
   newId,
 } from '@cutboard/schema';
-import { createItem, snapFrame, getSnapCandidates, docDurationFrames, TRACK_KIND_ALLOWED } from '@cutboard/editor-core';
+import { createItem, snapFrame, getSnapCandidates, docDurationFrames } from '@cutboard/editor-core';
 import type { MediaPool } from './lib/media.ts';
 import { assetsToMap } from './lib/media.ts';
 
