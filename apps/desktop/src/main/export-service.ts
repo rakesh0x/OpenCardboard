@@ -2,6 +2,7 @@ import { BrowserWindow, ipcMain } from 'electron';
 import { join } from 'node:path';
 import { getDb } from './db.ts';
 import { runFfmpeg, getFfmpeg } from './ffmpeg.ts';
+import { atempoFilters } from './audio-tempo.ts';
 import { projectService } from './project-service.ts';
 import { getAsset } from './asset-service.ts';
 import { Item, TimelineDoc, newId } from '@cutboard/schema';
@@ -242,8 +243,7 @@ class ExportService {
       const endSec = ((item.sourceInFrame ?? 0) + item.durationFrames * item.speed) / fps;
       const parts = [`[${inputIdx}:a]atrim=start=${startSec.toFixed(3)}:end=${endSec.toFixed(3)}`, 'asetpts=PTS-STARTPTS'];
       if (item.speed !== 1) {
-        const tempo = Math.min(2, Math.max(0.5, item.speed));
-        parts.push(`atempo=${tempo.toFixed(4)}`);
+        parts.push(...atempoFilters(item.speed));
       }
       const startMs = Math.round((item.startFrame / fps) * 1000);
       parts.push(`adelay=${startMs}:all=1`);
