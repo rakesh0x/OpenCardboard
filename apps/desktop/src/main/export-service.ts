@@ -193,10 +193,22 @@ class ExportService {
     const db = getDb();
     const sets = ['updated_at=?'];
     const vals: unknown[] = [new Date().toISOString()];
-    if (patch.status !== undefined) (sets.push('status=?'), vals.push(patch.status));
-    if (patch.progress !== undefined) (sets.push('progress=?'), vals.push(patch.progress));
-    if (patch.outputPath !== undefined) (sets.push('output_path=?'), vals.push(patch.outputPath));
-    if (patch.error !== undefined) (sets.push('error=?'), vals.push(patch.error));
+    if (patch.status !== undefined) {
+      sets.push('status=?');
+      vals.push(patch.status);
+    }
+    if (patch.progress !== undefined) {
+      sets.push('progress=?');
+      vals.push(patch.progress);
+    }
+    if (patch.outputPath !== undefined) {
+      sets.push('output_path=?');
+      vals.push(patch.outputPath);
+    }
+    if (patch.error !== undefined) {
+      sets.push('error=?');
+      vals.push(patch.error);
+    }
     vals.push(id);
     db.prepare(`UPDATE exports SET ${sets.join(', ')} WHERE id=?`).run(...vals);
     const row = this.get(id);
@@ -391,7 +403,7 @@ export async function renderStill(frame: number, width?: number, height?: number
 
 /** IPC surface for the hidden export/still windows (registered at app boot). */
 export function registerExportWindowIpc(): void {
-  ipcMain.handle('export:bundle', (_e, exportId: string) => {
+  ipcMain.handle('export:bundle', (_e, _exportId: string) => {
     if (!projectService.isOpen) throw new Error('No project open');
     const doc = projectService.doc;
     const mediaUrls = new Map<string, string>();

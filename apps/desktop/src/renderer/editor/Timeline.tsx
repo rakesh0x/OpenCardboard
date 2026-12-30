@@ -119,7 +119,6 @@ export function Timeline() {
       window.removeEventListener('pointermove', onMove);
       window.removeEventListener('pointerup', onUp);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [drag?.itemId, drag?.kind, drag?.pointerId]);
 
   if (!doc) return null;
@@ -212,7 +211,6 @@ export function Timeline() {
                     .filter((i) => i.trackId === track.id)
                     .map((item) => {
                       const isDragging = drag?.itemId === item.id;
-                      const startFrame = isDragging && drag.kind === 'move' ? drag.ghostStart : item.startFrame;
                       const trackId = isDragging && drag.kind === 'move' ? drag.ghostTrackId : item.trackId;
                       if (trackId !== track.id) return null;
                       return (
