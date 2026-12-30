@@ -133,7 +133,6 @@ class JobManager {
   }
 
   private async run(jobId: string): Promise<void> {
-    const db = getDb();
     const job = this.get(jobId);
     if (!job || job.status !== 'pending') {
       this.pump();
