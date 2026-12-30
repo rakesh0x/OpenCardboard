@@ -173,8 +173,6 @@ export async function ffprobe(file: string): Promise<ProbeResult> {
   };
 }
 
-const isWindows = process.platform === 'win32';
-
 export async function makeProxy(
   src: string,
   dest: string,

@@ -115,7 +115,7 @@ export function PreviewPane() {
       }
       lastTickRef.current = 0;
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // Keep the playback loop tied to the playing state.
   }, [playing]);
 
   if (!doc) return null;
