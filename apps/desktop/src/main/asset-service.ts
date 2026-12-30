@@ -96,7 +96,6 @@ export function isMediaFile(path: string): boolean {
 async function importFile(filePath: string): Promise<Asset> {
   if (!projectService.isOpen) throw new Error('Open a project first');
   const projectId = projectService.projectId;
-  const dir = projectService.dir;
 
   const st = await stat(filePath);
   const db = getDb();
