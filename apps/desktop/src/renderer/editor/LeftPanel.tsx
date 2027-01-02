@@ -118,10 +118,21 @@ function FootageTab() {
         })}
         {filtered.length === 0 && (
           <div className="col-span-2 text-center text-xs text-neutral-600 py-10">
-            <p className="mb-3">No footage yet.</p>
-            <button className="btn-outline mx-auto" onClick={() => void importMedia()}>
-              Import media
-            </button>
+            {assets.length === 0 ? (
+              <>
+                <p className="mb-3">No footage yet.</p>
+                <button className="btn-outline mx-auto" onClick={() => void importMedia()}>
+                  Import media
+                </button>
+              </>
+            ) : (
+              <>
+                <p className="mb-3">No clips match your search.</p>
+                <button className="btn-outline mx-auto" onClick={() => setQuery('')}>
+                  Clear search
+                </button>
+              </>
+            )}
           </div>
         )}
       </div>
